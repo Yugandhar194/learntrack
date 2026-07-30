@@ -1,0 +1,8 @@
+1. Why ArrayList instead of array?
+Arrays in Java have a fixed size decided at creation time  adding a student beyond that size means creating a whole new, bigger array and copying everything over manually. ArrayList handles that resizing internally, and gives useful built-in behavior (add, remove, removeIf, iteration) that a raw array doesn't. Since we don't know in advance how many students, courses, or enrollments the app will hold, and the counts change constantly during a session, ArrayList is the natural fit for in-memory storage here. Moreover, arraylist is faster and stores larger memory than array.
+
+2. Where static members were used, and why
+IdGenerator uses private static int counters (e.g. studentIdCounter) with static methods (getNextStudentId()). These are static because there should only be one running counter shared across the whole application and not one per object instance. If the counter were an instance field, every new IdGenerator object would restart counting from 1, defeating the purpose of generating unique IDs.
+
+3. Where inheritance was used, and what it gained us
+Student and Trainer both extend a common Person base class, which holds the shared fields (id, firstName, lastName, email) and a getDisplayName() method. This avoids duplicating those fields and getters/setters in every subclass. It also gives us polymorphism: Student overrides getDisplayName() to append its batch, and Trainer overrides it to show a specialization so code that just calls person.getDisplayName() automatically gets the right behavior for whichever subtype it's actually holding, without needing instanceof checks.
