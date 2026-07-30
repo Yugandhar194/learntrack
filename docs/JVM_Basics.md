@@ -1,4 +1,4 @@
-# JVM Basics
+# JVM Basics.
 
 ## JDK vs JRE vs JVM
 - JVM (Java Virtual Machine): the engine that actually runs Java bytecode. It's what makes Java "write once, run anywhere" every platform has its own JVM implementation, but they all understand the same bytecode format.
